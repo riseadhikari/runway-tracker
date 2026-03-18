@@ -1,4 +1,4 @@
-# Runway Tracker
+# Runway Tracker ( Vibe Coded )
 
 Runway Tracker is a Streamlit app for modeling startup cash runway across multiple companies. It lets you track recurring monthly spend, one-time spend, cash on hand, and runway targets, then visualize funding gaps with charts and export data to CSV.
 
@@ -96,3 +96,4 @@ All data is persisted in SQLite, so entries remain available after app restarts.
 - The app initializes required SQLite tables automatically on startup.
 - Category names are unique per company.
 - Category colors are deterministic and persisted, so charts stay visually consistent.
+- 100% vibe coded.

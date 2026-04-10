@@ -11,6 +11,7 @@ Runway Tracker is a Streamlit app for modeling startup cash runway across multip
 - Spending input:
   - Recurring spend items (monthly cost)
   - One-time spend items
+  - Delayed start for each expense: `after n months` (where `n` starts at `0`)
   - Custom categories with stable, persisted colors
 - Runway metrics:
   - Monthly burn
@@ -74,11 +75,11 @@ All data is persisted in SQLite, so entries remain available after app restarts.
 
 ## Key Calculations
 
-- `monthly_burn = sum(recurring monthly costs)`
-- `one_time_total = sum(one-time costs)`
-- `required_for_target = (monthly_burn * target_runway_months) + one_time_total`
+- Recurring item total for a runway horizon `H`: `monthly_cost * max(H - start_after_months, 0)`
+- One-time item total for runway horizon `H`: included only when `start_after_months < H`
+- `required_for_target = delayed_recurring_total + delayed_one_time_total`
 - `additional_needed = max(required_for_target - cash_on_hand, 0)`
-- `current_runway_months = cash_on_hand / monthly_burn` (only when burn > 0)
+- `current_runway_months`: simulated month-by-month using delayed one-time and recurring starts
 
 ## Project Structure
 
